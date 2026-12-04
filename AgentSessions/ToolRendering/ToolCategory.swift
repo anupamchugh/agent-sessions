@@ -200,6 +200,18 @@ enum ToolCategoryMap {
             "subagent": .subagent, "send_message": .subagent, "list_agents": .subagent,
             "ask_user_question": .ask,
         ],
+        // Tool names observed in local Amp thread files (2025-12 to 2026-11).
+        .amp: [
+            "shell_command": .shell, "shell_command_status": .shell, "Bash": .shell, "bash": .shell,
+            "Read": .read,
+            "create_file": .write,
+            "edit_file": .edit, "apply_patch": .edit,
+            "Grep": .search, "glob": .search, "finder": .search,
+            "web_search": .web, "read_web_page": .web,
+            "todo_write": .plan,
+            "Task": .subagent, "create_thread": .subagent, "send_thread_message": .subagent,
+            "view_media": .image,
+        ],
     ]
 
     /// Names whose every listing agent agrees on one category.

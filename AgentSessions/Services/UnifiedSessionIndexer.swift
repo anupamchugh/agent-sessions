@@ -575,6 +575,9 @@ final class UnifiedSessionIndexer: ObservableObject {
     @Published var includeDeepSeekHarness: Bool = UnifiedSessionIndexer.storedInclude(.deepseekHarness) {
         didSet { applyInclude(.deepseekHarness, includeDeepSeekHarness) }
     }
+    @Published var includeAmp: Bool = UnifiedSessionIndexer.storedInclude(.amp) {
+        didSet { applyInclude(.amp, includeAmp) }
+    }
 
     // Global agent enablement (drives app-wide availability). These twelve are read-only
     // mirrors of `enablementBySource` for the views that bind to them by name; the
@@ -600,6 +603,7 @@ final class UnifiedSessionIndexer: ObservableObject {
     @Published private(set) var fxAgentEnabled: Bool = AgentEnablement.isEnabled(.fx)
     @Published private(set) var clineAgentEnabled: Bool = AgentEnablement.isEnabled(.cline)
     @Published private(set) var deepSeekHarnessAgentEnabled: Bool = AgentEnablement.isEnabled(.deepseekHarness)
+    @Published private(set) var ampAgentEnabled: Bool = AgentEnablement.isEnabled(.amp)
 
     /// Providers detected on disk that the user hasn't been notified about yet.
     @Published private(set) var newlyAvailableProviders: [SessionSource] = []
@@ -1114,6 +1118,7 @@ final class UnifiedSessionIndexer: ObservableObject {
         if value(.deepseekHarness) != deepSeekHarnessAgentEnabled {
             deepSeekHarnessAgentEnabled = value(.deepseekHarness)
         }
+        if value(.amp) != ampAgentEnabled { ampAgentEnabled = value(.amp) }
     }
 
     /// Detects providers whose data exists on disk but the user has not yet
@@ -2607,7 +2612,7 @@ final class UnifiedSessionIndexer: ObservableObject {
     /// `lightweightCommands` (fx only sets it on a full parse).
     static func passesHasCommandsFilter(_ session: Session) -> Bool {
         switch session.source {
-        case .codex, .opencode, .hermes, .copilot, .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .devin, .cline, .deepseekHarness:
+        case .codex, .opencode, .hermes, .copilot, .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .devin, .cline, .deepseekHarness, .amp:
             // hasToolCallEvent is precomputed once at Session construction from
             // `events` (Session.swift), so this no longer rescans the full
             // events array per session per recompute.

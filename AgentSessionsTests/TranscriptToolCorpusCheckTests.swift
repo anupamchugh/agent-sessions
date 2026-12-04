@@ -260,6 +260,7 @@ final class TranscriptToolCorpusCheckTests: XCTestCase {
         case .fx: return FxSessionDiscovery()
         case .cline: return ClineSessionDiscovery()
         case .deepseekHarness: return DeepSeekHarnessDiscovery()
+        case .amp: return AmpSessionDiscovery()
         }
     }
 

@@ -413,6 +413,9 @@ struct UnifiedSessionsView: View {
     private var deepSeekHarnessIndexer: DeepSeekHarnessSessionIndexer {
         catalog.indexer(.deepseekHarness, as: DeepSeekHarnessSessionIndexer.self)
     }
+    private var ampIndexer: AmpSessionIndexer {
+        catalog.indexer(.amp, as: AmpSessionIndexer.self)
+    }
     @EnvironmentObject var codexUsageModel: CodexUsageModel
     @EnvironmentObject var claudeUsageModel: ClaudeUsageModel
     @Environment(CodexActiveSessionsModel.self) var activeCodexSessions
@@ -701,6 +704,7 @@ struct UnifiedSessionsView: View {
             .onChange(of: unified.includeFx) { _, _ in restartSearchIfRunning() }
         let afterCline = afterFx
             .onChange(of: unified.includeCline) { _, _ in restartSearchIfRunning() }
+            .onChange(of: unified.includeAmp) { _, _ in restartSearchIfRunning() }
         let afterDeepSeekHarness = afterCline
             .onChange(of: unified.includeDeepSeekHarness) { _, _ in restartSearchIfRunning() }
             .onChange(of: unified.searchDatasetMembershipRevision) { _, _ in
@@ -1742,7 +1746,7 @@ struct UnifiedSessionsView: View {
             return FxSettings.shared.canBuildCopyCommandPlan(sessionID: session.id)
         case .antigravity:
             return (antigravityCLISessionID ?? AntigravitySessionIDHelper.deriveSessionID(from: session)) != nil
-        case .droid, .openclaw, .cline, .deepseekHarness:
+        case .droid, .openclaw, .cline, .deepseekHarness, .amp:
             // Old `default: return false` — no resume command exists to copy. Unreachable
             // behind the `supportsResume` guard; explicit so a new source must decide.
             return false
@@ -1936,7 +1940,7 @@ struct UnifiedSessionsView: View {
             let command = wd.map { "cd \(builder.shellQuoteIfNeeded($0.path)) && \(core)" } ?? core
             write(command)
 
-        case .droid, .openclaw, .cline, .deepseekHarness:
+        case .droid, .openclaw, .cline, .deepseekHarness, .amp:
             // Old `default: break` — neither ships a resume command to copy. Unreachable
             // behind the `supportsResume` guard above; explicit so a new source
             // cannot silently become a no-op here.
@@ -2402,6 +2406,7 @@ struct UnifiedSessionsView: View {
         case .fx:          return $unified.includeFx
         case .cline:       return $unified.includeCline
         case .deepseekHarness: return $unified.includeDeepSeekHarness
+        case .amp: return $unified.includeAmp
         }
     }
 
@@ -2932,6 +2937,8 @@ struct UnifiedSessionsView: View {
             if !unified.includeCline { unified.includeCline = true }
         case .deepseekHarness:
             if !unified.includeDeepSeekHarness { unified.includeDeepSeekHarness = true }
+        case .amp:
+            if !unified.includeAmp { unified.includeAmp = true }
         }
     }
 
@@ -3007,6 +3014,8 @@ struct UnifiedSessionsView: View {
                 deepSeekHarnessIndexer.reloadSession(id: id)
                 return true
             }
+        case .amp:
+            if unified.ampAgentEnabled, let e = ampIndexer.allSessions.first(where: { $0.id == id }), e.events.isEmpty { ampIndexer.reloadSession(id: id); return true }
         }
         return false
     }
@@ -3636,7 +3645,7 @@ struct UnifiedSessionsView: View {
             return true
         case .antigravity:
             return (antigravityCLISessionID ?? AntigravitySessionIDHelper.deriveSessionID(from: s)) != nil
-        case .droid, .openclaw, .cline, .deepseekHarness:
+        case .droid, .openclaw, .cline, .deepseekHarness, .amp:
             // Old `default: return false`. Unreachable — the descriptor guard above already
             // refused both — but written out so a new source must declare its own
             // per-session rule instead of silently inheriting "never resumable".
@@ -3943,7 +3952,7 @@ struct UnifiedSessionsView: View {
                 let result = await coord.resumeInTerminal(input: input, policy: settings.fallbackPolicy, dryRun: false)
                 reportResumeFailure(launched: result.launched, error: result.error, source: s.source, in: presentingWindow)
             }
-        case .droid, .openclaw, .cline, .deepseekHarness:
+        case .droid, .openclaw, .cline, .deepseekHarness, .amp:
             // Old `default: return` (SPEC §6.C). Neither has a resume path, and the
             // `supportsResume` guard above already returned — but the arm is written out so
             // a new source fails to compile here instead of quietly doing nothing
@@ -4470,6 +4479,9 @@ struct TranscriptHostView: View {
     private var deepSeekHarnessIndexer: DeepSeekHarnessSessionIndexer {
         catalog.indexer(.deepseekHarness, as: DeepSeekHarnessSessionIndexer.self)
     }
+    private var ampIndexer: AmpSessionIndexer {
+        catalog.indexer(.amp, as: AmpSessionIndexer.self)
+    }
 
     var body: some View {
         ZStack { // keep one stable container to avoid split reset
@@ -4556,6 +4568,14 @@ struct TranscriptHostView: View {
                 enableCaching: false
             )
             .opacity(kind == .deepseekHarness ? 1 : 0)
+            UnifiedTranscriptView(
+                indexer: ampIndexer,
+                sessionID: selection,
+                sessionIDExtractor: { $0.id.isEmpty ? nil : $0.id },
+                sessionIDLabel: "Amp",
+                enableCaching: false
+            )
+            .opacity(kind == .amp ? 1 : 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
@@ -4570,7 +4590,7 @@ struct TranscriptHostView: View {
     /// compares this set against `SessionSource.allCases`.
     static let coveredSources: Set<SessionSource> = [
         .codex, .claude, .antigravity, .opencode, .hermes, .copilot,
-        .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .devin, .fx, .cline, .deepseekHarness
+        .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .devin, .fx, .cline, .deepseekHarness, .amp
     ]
 }
 

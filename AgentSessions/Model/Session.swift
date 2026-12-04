@@ -890,7 +890,7 @@ public struct Session: Identifiable, Equatable, Codable, Sendable {
             return !meaningfulUser
         case .antigravity, .opencode, .hermes, .copilot, .droid,
              .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .devin, .fx, .cline,
-             .deepseekHarness:
+             .deepseekHarness, .amp:
             // Old `default: return false`: only Codex and Claude write the preamble /
             // local-command shapes this classifier recognizes, so no other provider has
             // ever been marked housekeeping. Written out per source so a new one
@@ -989,7 +989,7 @@ public struct Session: Identifiable, Equatable, Codable, Sendable {
         switch source {
         case .antigravity, .opencode, .copilot, .openclaw, .hermes,
              .pi, .kimi, .grok, .qwen, .devin, .cursor, .claude, .droid, .fx, .cline,
-             .deepseekHarness:
+             .deepseekHarness, .amp:
             return true
         case .codex:
             return false
@@ -1011,7 +1011,8 @@ public struct Session: Identifiable, Equatable, Codable, Sendable {
     /// not authoritative — several were never examined for this.
     private var storesAuthoritativeLightweightTitle: Bool {
         switch source {
-        case .grok, .devin, .fx, .cline:
+        case .grok, .devin, .fx, .cline, .amp:
+            // Amp threads carry the title Amp itself generated or the user renamed.
             // fx's display.json title is the CLI's own session name; the first
             // user prompt is only the fallback when display metadata is absent.
             // Cline's metadata.title is likewise the CLI/Desktop session name.

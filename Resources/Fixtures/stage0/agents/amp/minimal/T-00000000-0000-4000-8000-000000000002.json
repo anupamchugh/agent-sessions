@@ -1,0 +1,19 @@
+{
+  "id": "T-00000000-0000-4000-8000-000000000002",
+  "title": "",
+  "created": 1787262000000,
+  "env": { "initial": { "trees": [{ "uri": "file:///Users/amp-demo/Projects/beta" }] } },
+  "messages": [
+    { "role": "user", "content": [
+      { "type": "text", "text": "List the beta sources." },
+      { "type": "image", "source": { "type": "base64", "data": "iVBORw0KGgo=", "mediaType": "image/png" } }
+    ] },
+    { "role": "assistant", "content": [
+      { "type": "tool_use", "id": "TU-fixture-1", "name": "glob", "input": { "filePattern": "**/*.swift" } }
+    ] },
+    { "role": "user", "content": [
+      { "type": "tool_result", "toolUseID": "TU-fixture-1", "run": { "status": "done", "result": ["Sources/Beta.swift"] } }
+    ] },
+    { "role": "assistant", "content": [{ "type": "text", "text": "One file: Sources/Beta.swift." }] }
+  ]
+}
