@@ -76,6 +76,7 @@ struct PreferencesView: View {
     @AppStorage(FxPreferencesKey.cliAvailable) var fxCLIAvailable: Bool = true
     @AppStorage(ClinePreferencesKey.cliAvailable) var clineCLIAvailable: Bool = true
     @AppStorage(DeepSeekHarnessSettings.Keys.cliAvailable) var deepSeekHarnessCLIAvailable: Bool = true
+    @AppStorage(AmpSettings.Keys.cliAvailable) var ampCLIAvailable: Bool = true
     // Global agent enablement
     @AppStorage(PreferencesKey.Agents.codexEnabled) var codexAgentEnabled: Bool = AgentEnablement.isEnabled(.codex)
     @AppStorage(PreferencesKey.Agents.claudeEnabled) var claudeAgentEnabled: Bool = AgentEnablement.isEnabled(.claude)
@@ -94,6 +95,7 @@ struct PreferencesView: View {
     @AppStorage(FxPreferencesKey.enabled) var fxAgentEnabled: Bool = AgentEnablement.isEnabled(.fx)
     @AppStorage(ClinePreferencesKey.enabled) var clineAgentEnabled: Bool = AgentEnablement.isEnabled(.cline)
     @AppStorage(DeepSeekHarnessSettings.Keys.enabled) var deepSeekHarnessAgentEnabled: Bool = AgentEnablement.isEnabled(.deepseekHarness)
+    @AppStorage(AmpSettings.Keys.enabled) var ampAgentEnabled: Bool = AgentEnablement.isEnabled(.amp)
     // Menu bar prefs
     @AppStorage(PreferencesKey.menuBarEnabled) var menuBarEnabled: Bool = false
     @AppStorage(PreferencesKey.menuBarScope) var menuBarScopeRaw: String = MenuBarScope.both.rawValue
@@ -337,6 +339,9 @@ struct PreferencesView: View {
     @State var clineSessionsPathDebounce: DispatchWorkItem? = nil
     @State var deepSeekHarnessSessionsPathValid: Bool = true
     @State var deepSeekHarnessSessionsPathDebounce: DispatchWorkItem? = nil
+    @State var ampSessionsPath: String = UserDefaults.standard.string(forKey: AmpSettings.Keys.rootOverride) ?? ""
+    @State var ampSessionsPathValid: Bool = true
+    @State var ampSessionsPathDebounce: DispatchWorkItem? = nil
     // Per-agent update flow state
     @State var agentUpdateCheckingSources: Set<SessionSource> = []
     @State var agentUpdatingSources: Set<SessionSource> = []
@@ -498,6 +503,8 @@ struct PreferencesView: View {
                 clineTab
             case .deepseekHarness:
                 deepseekHarnessTab
+            case .amp:
+                ampTab
             case .about:
                 aboutTab
             }
@@ -843,6 +850,8 @@ struct PreferencesView: View {
         UserDefaults.standard.removeObject(forKey: ClinePreferencesKey.sessionsRootOverride)
         deepSeekHarnessSessionsPath = ""
         UserDefaults.standard.removeObject(forKey: DeepSeekHarnessSettings.Keys.rootOverride)
+        ampSessionsPath = ""
+        UserDefaults.standard.removeObject(forKey: AmpSettings.Keys.rootOverride)
         validateDroidSessionsPath()
         validateDroidProjectsPath()
         validateOpenClawSessionsPath()
@@ -1007,7 +1016,7 @@ struct PreferencesView: View {
         case .devin: scheduleDevinProbe()
         case .fx: scheduleFxProbe()
         case .cline: scheduleClineProbe()
-        case .deepseekHarness: break
+        case .deepseekHarness, .amp: break
         }
     }
 
@@ -1045,7 +1054,7 @@ struct PreferencesView: View {
             return fxResolvedPath
         case .cline:
             return clineResolvedPath
-        case .deepseekHarness:
+        case .deepseekHarness, .amp:
             return nil
         }
     }
@@ -1100,7 +1109,7 @@ struct PreferencesView: View {
         case .cline:
             let value = clineSettings.binaryPath
             return value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
-        case .deepseekHarness:
+        case .deepseekHarness, .amp:
             return nil
         }
     }
@@ -1243,6 +1252,7 @@ enum PreferencesTab: String, CaseIterable, Identifiable {
     case fx
     case cline
     case deepseekHarness
+    case amp
     case about
 
     var id: String { rawValue }
@@ -1274,6 +1284,7 @@ enum PreferencesTab: String, CaseIterable, Identifiable {
         case .fx: return "fx"
         case .cline: return "Cline"
         case .deepseekHarness: return "DeepSeek"
+        case .amp: return "Amp"
         case .about: return "About"
         }
     }
@@ -1305,6 +1316,7 @@ enum PreferencesTab: String, CaseIterable, Identifiable {
         case .fx: return "f.circle"
         case .cline: return "c.circle"
         case .deepseekHarness: return "d.circle"
+        case .amp: return "a.circle"
         case .about: return "info.circle"
         }
     }
@@ -1340,6 +1352,7 @@ extension PreferencesTab {
         case .fx:          self = .fx
         case .cline:       self = .cline
         case .deepseekHarness: self = .deepseekHarness
+        case .amp: self = .amp
         }
     }
 
@@ -1368,6 +1381,7 @@ extension PreferencesTab {
         case .fx:              return .fx
         case .cline:           return .cline
         case .deepseekHarness: return .deepseekHarness
+        case .amp: return .amp
         }
     }
 
@@ -1383,7 +1397,7 @@ extension PreferencesTab {
     /// that forgets its row fails there instead of vanishing from Settings.
     static let sidebarAgentSources: [SessionSource] = [
         .codex, .claude, .opencode, .antigravity, .copilot,
-        .cursor, .pi, .kimi, .grok, .qwen, .devin, .hermes, .openclaw, .fx, .cline, .deepseekHarness
+        .cursor, .pi, .kimi, .grok, .qwen, .devin, .hermes, .openclaw, .fx, .cline, .deepseekHarness, .amp
     ]
 
     static var sidebarAgentTabs: [PreferencesTab] {
@@ -1876,7 +1890,7 @@ extension PreferencesView {
             if fxVersionString == nil && fxProbeState != .probing { probeFx() }
         case .cline:
             if clineVersionString == nil && clineProbeState != .probing { probeCline() }
-        case .deepseekHarness:
+        case .deepseekHarness, .amp:
             break
         case .menuBar, .limitAlerts, .usageProbes, .general, .unified, .advanced, .agentCockpit, .about:
             break

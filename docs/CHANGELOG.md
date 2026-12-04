@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Amp is a new session source. Local Amp threads (`~/.local/share/amp/threads`) are browsable and searchable with their prompts, replies, thinking and tool calls. Artifact calls show the published content and the artifact title, revision and ampcode.com link; artifacts themselves are not fetched. Browse-only: no resume, live status or usage telemetry yet.
 - Resume supported CLI sessions in Macterm. The shared terminal picker detects Macterm, reuses the closest local project, and opens a new tab with the native resume command in the session folder.
 
 ## [6.5] - 2026-11-09

@@ -45,7 +45,8 @@ enum SessionSourceRegistry {
         .devin,
         .fx,
         .cline,
-        .deepseekHarness
+        .deepseekHarness,
+        .amp
     ])
 
     /// Identity parsing and URL classification are one capability. Keeping the closures

@@ -19,6 +19,7 @@ public enum SessionSource: String, Codable, CaseIterable, Sendable {
     case fx = "fx"
     case cline = "cline"
     case deepseekHarness = "deepseek-harness"
+    case amp = "amp"
 
     public var displayName: String {
         switch self {
@@ -39,6 +40,7 @@ public enum SessionSource: String, Codable, CaseIterable, Sendable {
         case .fx: return "fx"
         case .cline: return "Cline"
         case .deepseekHarness: return "DeepSeek"
+        case .amp: return "Amp"
         }
     }
 
@@ -61,6 +63,7 @@ public enum SessionSource: String, Codable, CaseIterable, Sendable {
         case .fx: return "f.circle"
         case .cline: return "c.circle"
         case .deepseekHarness: return "d.circle"
+        case .amp: return "a.circle"
         }
     }
 
@@ -82,6 +85,7 @@ public enum SessionSource: String, Codable, CaseIterable, Sendable {
         case .fx:               return "5.1"
         case .cline:            return "5.4"
         case .deepseekHarness:  return "5.5"
+        case .amp:              return "6.6"
         }
     }
 
@@ -104,6 +108,7 @@ public enum SessionSource: String, Codable, CaseIterable, Sendable {
         case .fx:       return "Browse your fx coding agent sessions"
         case .cline:    return "Browse your Cline CLI and Desktop sessions"
         case .deepseekHarness: return "Browse your DeepSeek sessions"
+        case .amp:      return "Browse your Amp threads and their artifacts"
         }
     }
 }

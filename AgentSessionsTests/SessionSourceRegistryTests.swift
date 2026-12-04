@@ -250,7 +250,8 @@ final class SessionSourceRegistryTests: XCTestCase {
         .devin: (aqua: [0.882917, 0.677534, 0.206385, 1.000000], darkAqua: [0.882917, 0.702180, 0.287569, 1.000000]),
         .fx: (aqua: [0.845854, 0.309793, 0.338470, 1.000000], darkAqua: [0.845854, 0.374120, 0.399356, 1.000000]),
         .cline: (aqua: [0.267793, 0.652923, 0.920819, 1.000000], darkAqua: [0.346156, 0.685070, 0.920819, 1.000000]),
-        .deepseekHarness: (aqua: [0.372669, 0.520169, 0.998073, 1.000000], darkAqua: [0.447717, 0.577517, 0.998073, 1.000000])
+        .deepseekHarness: (aqua: [0.372669, 0.520169, 0.998073, 1.000000], darkAqua: [0.447717, 0.577517, 0.998073, 1.000000]),
+        .amp: (aqua: [0.952890, 0.420497, 0.256760, 1.000000], darkAqua: [0.952890, 0.484384, 0.340295, 1.000000])
     ]
 
     /// The ten toolbar pill colors, recorded from the same pre-flip palette. These also
@@ -275,7 +276,8 @@ final class SessionSourceRegistryTests: XCTestCase {
         .devin: (aqua: [0.882917, 0.677534, 0.206385, 1.000000], darkAqua: [0.882917, 0.702180, 0.287569, 1.000000]),
         .fx: (aqua: [0.845854, 0.309793, 0.338470, 1.000000], darkAqua: [0.845854, 0.374120, 0.399356, 1.000000]),
         .cline: (aqua: [0.267793, 0.652923, 0.920819, 1.000000], darkAqua: [0.346156, 0.685070, 0.920819, 1.000000]),
-        .deepseekHarness: (aqua: [0.372669, 0.520169, 0.998073, 1.000000], darkAqua: [0.447717, 0.577517, 0.998073, 1.000000])
+        .deepseekHarness: (aqua: [0.372669, 0.520169, 0.998073, 1.000000], darkAqua: [0.447717, 0.577517, 0.998073, 1.000000]),
+        .amp: (aqua: [0.952890, 0.420497, 0.256760, 1.000000], darkAqua: [0.952890, 0.484384, 0.340295, 1.000000])
     ]
 
     /// The row/legend label the three deleted label switches produced (`SessionTerminalView`'s
@@ -297,7 +299,8 @@ final class SessionSourceRegistryTests: XCTestCase {
         .devin: "Devin CLI",
         .fx: "fx",
         .cline: "Cline",
-        .deepseekHarness: "DeepSeek"
+        .deepseekHarness: "DeepSeek",
+        .amp: "Amp"
     ]
 
     func testBrandAccentMatchesPinnedGoldens() {
@@ -392,7 +395,7 @@ final class SessionSourceRegistryTests: XCTestCase {
             .codex: "CX", .claude: "CC", .antigravity: "AG", .opencode: "OC",
             .hermes: "HM", .copilot: "CP", .droid: "D", .openclaw: "CL",
             .cursor: "CR", .pi: "PI", .kimi: "KM", .grok: "GK", .qwen: "QW",
-            .devin: "DV", .fx: "FX", .cline: "CN", .deepseekHarness: "DS"
+            .devin: "DV", .fx: "FX", .cline: "CN", .deepseekHarness: "DS", .amp: "AM"
         ]
         for s in SessionSource.allCases {
             XCTAssertEqual(SessionSourceRegistry.descriptor(for: s).badgeInitials, goldens[s], "\(s)")
@@ -406,7 +409,7 @@ final class SessionSourceRegistryTests: XCTestCase {
             .codex: 0.4, .claude: 0.5, .antigravity: 0.6, .opencode: 0.7,
             .hermes: 0.72, .copilot: 0.75, .droid: 0.8, .openclaw: 0.85,
             .cursor: 0.9, .pi: 0.68, .kimi: 0.66, .grok: 0.62, .qwen: 0.61,
-            .devin: 0.58, .fx: 0.60, .cline: 0.64, .deepseekHarness: 0.62
+            .devin: 0.58, .fx: 0.60, .cline: 0.64, .deepseekHarness: 0.62, .amp: 0.58
         ]
         for s in SessionSource.allCases {
             XCTAssertEqual(SessionSourceRegistry.descriptor(for: s).monochromeWhite,
@@ -449,7 +452,7 @@ final class SessionSourceRegistryTests: XCTestCase {
     func testResumeGatingMatchesLegacyBehavior() {
         for s in SessionSource.allCases {
             XCTAssertEqual(SessionSourceRegistry.descriptor(for: s).supportsResume,
-                           !(s == .droid || s == .openclaw || s == .cline || s == .deepseekHarness), "\(s)")
+                           !(s == .droid || s == .openclaw || s == .cline || s == .deepseekHarness || s == .amp), "\(s)")
         }
         // The legacy `resumeAgentLabel` switch has no arm for droid/openclaw (they fall
         // into `default: "CLI"`, which is unreachable because they never resume), so the
@@ -457,7 +460,7 @@ final class SessionSourceRegistryTests: XCTestCase {
         // resume path either.
         for s in SessionSource.allCases {
             XCTAssertEqual(SessionSourceRegistry.descriptor(for: s).resumeAgentLabel == nil,
-                           s == .droid || s == .openclaw || s == .cline || s == .deepseekHarness, "\(s)")
+                           s == .droid || s == .openclaw || s == .cline || s == .deepseekHarness || s == .amp, "\(s)")
         }
     }
 
@@ -479,7 +482,7 @@ final class SessionSourceRegistryTests: XCTestCase {
             .kimi: nil,
             .grok: nil,
             .qwen: nil,
-            .devin: nil, .fx: nil, .cline: nil, .deepseekHarness: nil
+            .devin: nil, .fx: nil, .cline: nil, .deepseekHarness: nil, .amp: nil
         ]
         XCTAssertEqual(Set(expectedShortcuts.keys),
                        Set(SessionSource.allCases.filter { $0 != .codex && $0 != .claude }),
@@ -505,7 +508,7 @@ final class SessionSourceRegistryTests: XCTestCase {
     func testEveryCurrentSourceSuppliesParsingAndArchiving() {
         let sourcesWithFrozenArchiveSupport: Set<SessionSource> = [
             .codex, .claude, .antigravity, .opencode, .hermes, .copilot,
-            .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .cline, .deepseekHarness
+            .droid, .openclaw, .cursor, .pi, .kimi, .grok, .qwen, .cline, .deepseekHarness, .amp
         ]
         for s in SessionSource.allCases {
             let d = SessionSourceRegistry.descriptor(for: s)

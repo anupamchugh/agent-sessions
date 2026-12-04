@@ -522,6 +522,7 @@ private extension PreferencesView {
         case .fx:          return $fxAgentEnabled
         case .cline:       return $clineAgentEnabled
         case .deepseekHarness: return $deepSeekHarnessAgentEnabled
+        case .amp: return $ampAgentEnabled
         }
     }
 

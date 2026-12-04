@@ -475,6 +475,9 @@ private extension AgentUpdateService {
             return nil
         case .deepseekHarness:
             return nil
+        case .amp:
+            // Amp updates itself (`amp update`); no package-manager channel is claimed.
+            return nil
         }
     }
 
