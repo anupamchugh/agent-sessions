@@ -9,7 +9,7 @@ import XCTest
 final class TelemetryCapabilityTests: XCTestCase {
 
     func testEverySourceDeclaresCapabilities() {
-        XCTAssertEqual(SessionSource.allCases.count, 17,
+        XCTAssertEqual(SessionSource.allCases.count, 18,
                        "A source was added or removed — update the telemetry capability table too")
         for source in SessionSource.allCases {
             _ = SessionSourceRegistry.descriptor(for: source).telemetry
@@ -88,6 +88,17 @@ final class TelemetryCapabilityTests: XCTestCase {
             .unavailable("3000.6.7 audit: cogs_json is configuration and recorded cost fields are always zero")
         )
         XCTAssertEqual(telemetry.weeklyQuota, .unavailable("no account-level quota feed"))
+    }
+
+    /// Amp has no telemetry provider yet: every dimension stays unavailable, and the
+    /// generic cache-write count is declared TTL-unverified.
+    func testAmpDeclaresNoTelemetryYet() {
+        let telemetry = SessionSourceRegistry.descriptor(for: .amp).telemetry
+        for cap in [telemetry.configuration, telemetry.tokens, telemetry.cost, telemetry.weeklyQuota] {
+            XCTAssertFalse(cap.isAvailable)
+        }
+        XCTAssertFalse(telemetry.cacheWriteTTLVerified)
+        XCTAssertFalse(SessionTelemetryEngine.dispatchableSources.contains(.amp))
     }
 
     func testWeeklyQuotaIsAvailableOnlyForProvidersWithAccountQuotaFeeds() {

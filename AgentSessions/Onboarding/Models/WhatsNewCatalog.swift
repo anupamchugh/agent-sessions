@@ -122,7 +122,8 @@ enum WhatsNewCatalog {
         "6.2": "OpenCode sessions in the Quota Meter now show their own burn rate.",
         "6.3": "CLI sessions now resume in Ghostty, too.",
         "6.4": "Tool calls in the transcript are now one readable row each, for every agent.",
-        "6.5": "The Session view now reads as prompt and answer, with tool work one click away."
+        "6.5": "The Session view now reads as prompt and answer, with tool work one click away.",
+        "6.6": "Amp joins the lineup: local Amp threads, their tool calls and the artifacts they publish are browsable and searchable."
     ]
 
     private static let bundled: [String: [WhatsNewItem]] = [

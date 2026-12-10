@@ -117,7 +117,7 @@ brew install --cask jazzyalex/agent-sessions/agent-sessions
 
 ## Supported sources
 
-The current source registry contains 16 active agent formats plus legacy Droid sessions. Agent Sessions 5.6 adds Session Info for every source; capabilities differ by source and installed CLI version.
+The current source registry contains 17 active agent formats plus legacy Droid sessions. Agent Sessions 5.6 adds Session Info for every source; capabilities differ by source and installed CLI version.
 
 | Source | Browse and search | Resume |
 |---|---:|---:|
@@ -137,9 +137,12 @@ The current source registry contains 16 active agent formats plus legacy Droid s
 | fx | Yes | Command plan tested; interactive reopen unverified |
 | Cline CLI and Desktop | Yes | No |
 | DeepSeek Harness | Yes | No |
+| Amp | Yes | No |
 | Droid | Legacy sessions | No active monitoring |
 
 DeepSeek Harness support is an independent integration, not an official partnership or endorsement. Its checked-in decoder vendors the selected official Zstandard 1.5.7 decompression/common sources under the upstream BSD license; provenance and the archive checksum are recorded in [`ThirdParty/DSHZstd/README.md`](ThirdParty/DSHZstd/README.md).
+
+Amp support reads the thread files the Amp CLI caches in `~/.local/share/amp/threads`. Artifacts are shown from what each thread records (the `artifact` tool call and its URL, title and revision); Agent Sessions never fetches them from ampcode.com, because they are private by default and Amp documents no API for reading them. It is an independent integration, not an official partnership.
 
 Format-maintenance owners, verification dates, and tested versions are in [STEWARDS.md](STEWARDS.md). [Session-Bench](https://jazzyalex.github.io/agent-sessions/bench/?campaign=github&ref=readme-bench) compares ten agents across 20 evidence-backed format gates.
 

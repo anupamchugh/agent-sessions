@@ -35,6 +35,7 @@ final class SessionSourceKeyStabilityTests: XCTestCase {
         XCTAssertEqual(FxPreferencesKey.includeSessions, "IncludeFxSessions")
         XCTAssertEqual(ClinePreferencesKey.includeSessions, "IncludeClineSessions")
         XCTAssertEqual(DeepSeekHarnessSettings.Keys.include, "IncludeDeepSeekHarnessSessions")
+        XCTAssertEqual(AmpSettings.Keys.include, "IncludeAmpSessions")
 
         // Root-override constants asserted individually the same way (Droid has two —
         // sessions root and projects root, both frozen).
@@ -56,6 +57,7 @@ final class SessionSourceKeyStabilityTests: XCTestCase {
         XCTAssertEqual(FxPreferencesKey.sessionsRootOverride, "FxSessionsRootOverride")
         XCTAssertEqual(ClinePreferencesKey.sessionsRootOverride, "ClineSessionsRootOverride")
         XCTAssertEqual(DeepSeekHarnessSettings.Keys.rootOverride, "DeepSeekHarnessSessionsRootOverride")
+        XCTAssertEqual(AmpSettings.Keys.rootOverride, "AmpSessionsRootOverride")
 
         // CLI-availability constants, one line per constant. OpenClaw has none — it is
         // never probed as a CLI binary, so `storedBinaryPresence` returns nil for it and
@@ -81,6 +83,8 @@ final class SessionSourceKeyStabilityTests: XCTestCase {
         XCTAssertEqual(ClinePreferencesKey.enabled, "AgentEnabledCline")
         XCTAssertEqual(DeepSeekHarnessSettings.Keys.cliAvailable, "DeepSeekHarnessCLIAvailable")
         XCTAssertEqual(DeepSeekHarnessSettings.Keys.enabled, "AgentEnabledDeepSeekHarness")
+        XCTAssertEqual(AmpSettings.Keys.cliAvailable, "AmpCLIAvailable")
+        XCTAssertEqual(AmpSettings.Keys.enabled, "AgentEnabledAmp")
 
         // The shared include lookup must cover the same complete frozen row table.
         XCTAssertEqual(SourceKeyTable.include.count, SessionSource.allCases.count)
@@ -127,6 +131,7 @@ enum SourceKeyTable {
         Row(source: .fx, enablement: "AgentEnabledFx", cliAvailable: "FxCLIAvailable", rootOverrides: ["FxSessionsRootOverride"], include: "IncludeFxSessions"),
         Row(source: .cline, enablement: "AgentEnabledCline", cliAvailable: "ClineCLIAvailable", rootOverrides: ["ClineSessionsRootOverride"], include: "IncludeClineSessions"),
         Row(source: .deepseekHarness, enablement: "AgentEnabledDeepSeekHarness", cliAvailable: "DeepSeekHarnessCLIAvailable", rootOverrides: ["DeepSeekHarnessSessionsRootOverride"], include: "IncludeDeepSeekHarnessSessions"),
+        Row(source: .amp, enablement: "AgentEnabledAmp", cliAvailable: "AmpCLIAvailable", rootOverrides: ["AmpSessionsRootOverride"], include: "IncludeAmpSessions"),
     ]
 
     static let include = Dictionary(uniqueKeysWithValues: rows.map { ($0.source, $0.include) })

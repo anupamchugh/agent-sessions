@@ -270,13 +270,13 @@ final class ClineIntegrationTests: XCTestCase {
             guard let pill = adapter.descriptor.otherAgentPill else { return nil }
             return (adapter.descriptor.source, adapter.descriptor.shortLabel, pill.shortcut)
         }
-        guard derived.count >= 2 else { return XCTFail("expected Cline and DSH pills") }
-        XCTAssertEqual(derived[derived.count - 2].0, .cline)
-        XCTAssertEqual(derived[derived.count - 2].1, "Cline")
-        XCTAssertNil(derived[derived.count - 2].2)
-        XCTAssertEqual(derived.last?.0, .deepseekHarness)
-        XCTAssertEqual(derived.last?.1, "DeepSeek")
-        XCTAssertNil(derived.last?.2)
+        guard let clineIndex = derived.firstIndex(where: { $0.0 == .cline }),
+              clineIndex + 1 < derived.count else { return XCTFail("expected Cline and DSH pills") }
+        XCTAssertEqual(derived[clineIndex].1, "Cline")
+        XCTAssertNil(derived[clineIndex].2)
+        XCTAssertEqual(derived[clineIndex + 1].0, .deepseekHarness)
+        XCTAssertEqual(derived[clineIndex + 1].1, "DeepSeek")
+        XCTAssertNil(derived[clineIndex + 1].2)
     }
 
     // MARK: - Golden fixtures

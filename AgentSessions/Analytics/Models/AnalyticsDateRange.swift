@@ -79,6 +79,7 @@ enum AnalyticsAgentFilter: String, CaseIterable, Identifiable {
     case clineOnly = "Cline Only"
     // Persisted picker ID; keep the legacy raw value while the visible label changes.
     case deepseekHarnessOnly = "DeepSeek Harness Only"
+    case ampOnly = "Amp Only"
 
     var id: String { rawValue }
 
@@ -102,6 +103,7 @@ enum AnalyticsAgentFilter: String, CaseIterable, Identifiable {
         case .fxOnly: return "fx Only"
         case .clineOnly: return "Cline Only"
         case .deepseekHarnessOnly: return "DeepSeek Only"
+        case .ampOnly: return "Amp Only"
         }
     }
 
@@ -157,6 +159,8 @@ enum AnalyticsAgentFilter: String, CaseIterable, Identifiable {
             return source == .cline
         case .deepseekHarnessOnly:
             return source == .deepseekHarness
+        case .ampOnly:
+            return source == .amp
         }
     }
 }

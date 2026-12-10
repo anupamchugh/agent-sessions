@@ -38,6 +38,7 @@ struct FirstRunSetupView: View {
     @AppStorage(FxPreferencesKey.enabled) private var fxAgentEnabled: Bool = AgentEnablement.isEnabled(.fx)
     @AppStorage(ClinePreferencesKey.enabled) private var clineAgentEnabled: Bool = AgentEnablement.isEnabled(.cline)
     @AppStorage(DeepSeekHarnessSettings.Keys.enabled) private var deepSeekHarnessAgentEnabled: Bool = AgentEnablement.isEnabled(.deepseekHarness)
+    @AppStorage(AmpSettings.Keys.enabled) private var ampAgentEnabled: Bool = AgentEnablement.isEnabled(.amp)
 
     @AppStorage(PreferencesKey.codexUsageEnabled) private var codexUsageEnabled: Bool = false
     @AppStorage(PreferencesKey.claudeUsageEnabled) private var claudeUsageEnabled: Bool = false
@@ -395,6 +396,7 @@ struct FirstRunSetupView: View {
         case .fx: return fxAgentEnabled
         case .cline: return clineAgentEnabled
         case .deepseekHarness: return deepSeekHarnessAgentEnabled
+        case .amp: return ampAgentEnabled
         }
     }
 

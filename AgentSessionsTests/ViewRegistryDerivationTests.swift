@@ -56,7 +56,8 @@ final class ViewRegistryDerivationTests: XCTestCase {
             (.devin, "Devin CLI", nil),
             (.fx, "fx", nil),
             (.cline, "Cline", nil),
-            (.deepseekHarness, "DeepSeek", nil)
+            (.deepseekHarness, "DeepSeek", nil),
+            (.amp, "Amp", nil)
         ]
 
         XCTAssertEqual(derived.count, expected.count)
@@ -90,6 +91,7 @@ final class ViewRegistryDerivationTests: XCTestCase {
         XCTAssertNil(SessionSourceRegistry.descriptor(for: .openclaw).resumeAgentLabel)
         XCTAssertNil(SessionSourceRegistry.descriptor(for: .cline).resumeAgentLabel)
         XCTAssertNil(SessionSourceRegistry.descriptor(for: .deepseekHarness).resumeAgentLabel)
+        XCTAssertNil(SessionSourceRegistry.descriptor(for: .amp).resumeAgentLabel)
     }
 
     // MARK: - Preferences panes (K13)
@@ -137,7 +139,7 @@ final class ViewRegistryDerivationTests: XCTestCase {
     func testSidebarAgentTabOrderIsFrozen() {
         XCTAssertEqual(PreferencesTab.sidebarAgentTabs,
                        [.codexCLI, .claudeResume, .opencode, .antigravityCLI, .copilotCLI,
-                        .cursor, .pi, .kimi, .grok, .qwen, .devin, .hermesCLI, .openClawCLI, .fx, .cline, .deepseekHarness])
+                        .cursor, .pi, .kimi, .grok, .qwen, .devin, .hermesCLI, .openClawCLI, .fx, .cline, .deepseekHarness, .amp])
     }
 
     /// Every pane a source maps to must have a non-empty title and icon: the sidebar rows
